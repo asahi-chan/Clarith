@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+
+class DetailPage extends StatefulWidget {
+  final String className;
+  final String reason;
+  final String learn;
+  final String difficulty;
+  final String mood;
+
+  const DetailPage({
+    super.key,
+    required this.className,
+    required this.reason,
+    required this.learn,
+    required this.difficulty,
+    required this.mood,
+  });
+
+  @override
+  State<DetailPage> createState() => _DetailPageState();
+}
+
+class _DetailPageState extends State<DetailPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text('ジャーナルの詳細'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('授業名: ${widget.className}', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 8),
+            Text('理由: ${widget.reason}', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 8),
+            Text('学んだこと: ${widget.learn}', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 8),
+            Text('難易度: ${widget.difficulty}', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 8),
+            Text('気分: ${widget.mood}', style: TextStyle(fontSize: 18)),
+          ],
+        ),
+      ),
+    );
+  }
+}

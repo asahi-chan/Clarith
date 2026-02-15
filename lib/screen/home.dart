@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:clarith/screen/write_journal.dart';
 import 'package:clarith/service/auth_service.dart ';
+import 'package:clarith/screen/detail.dart';
 
 //myhomepage自体を作る（）
 class HomePage extends StatefulWidget {
@@ -66,7 +67,20 @@ class _HomePageState extends State<HomePage> {
                       ).format(journal['createdAt'].toDate()),
                     ),
                     subtitle: Text(journal['className'] ?? '無題'),
-                    onTap: () {},
+                    onTap: () {
+                      // ジャーナルの詳細画面に遷移
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => DetailPage(
+                            className: journal['className'] ?? '無題',
+                            reason: journal['reason'] ?? '',
+                            learn: journal['learn'] ?? '',
+                            difficulty: journal['difficulty'] ?? '',
+                            mood: journal['mood'] ?? '',
+                          ),
+                        ),
+                      );
+                    },
                   );
                 },
               );

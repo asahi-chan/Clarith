@@ -1,5 +1,6 @@
 import 'package:clarith/screen/login.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:clarith/screen/home.dart';
@@ -23,6 +24,7 @@ class ClarithApp extends StatelessWidget {
       title: 'Clarith',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        textTheme: GoogleFonts.notoSansJpTextTheme(),
       ),
       //routeの最初の画面を指定
       initialRoute: '/',
