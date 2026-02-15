@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
         //widget は MyHomePage（StatefulWidget）
         //ユーザーのメールアドレスを表示
         title: Text(
-          '${AuthService().currentUser?.email?.substring(0, 5)}のClarith',
+          '${AuthService().currentUser?.email?.substring(0, 5)}のClarith(デモ版)',
         ),
         actions: [
           IconButton(
