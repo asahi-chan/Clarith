@@ -17,28 +17,6 @@ class HomePage extends StatefulWidget {
 
 //プログラムの中枢。この内容をmyhomepageに渡す。
 class _HomePageState extends State<HomePage> {
-  List<DocumentSnapshot> journalList = [];
-
-  // Firestoreからジャーナルのデータを取得する関数
-  Future<void> _loadJournals() async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection('users')
-        .doc(AuthService().currentUser?.uid)
-        .collection('journals')
-        .orderBy('createdAt', descending: true)
-        .get();
-
-    setState(() {
-      journalList = snapshot.docs;
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _loadJournals();
-  }
-
   //画面そのものを組み立てている設計図
   @override
   //画面を作るメソッド。setStateが呼ばれるたびに実行される。※build() は「描画するだけ関数」
@@ -64,19 +42,39 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       //中央の内容
-      // ListViewを使いリスト一覧を表示
-      body: ListView.builder(
-        itemCount: journalList.length,
-        itemBuilder: (context, index) {
-          final journal = journalList[index];
-          return ListTile(
-            title: Text(
-              DateFormat('yyyy/MM/dd').format(journal['createdAt'].toDate()),
-            ),
-            subtitle: Text(journal['className'] ?? '無題'),
-            onTap: () {},
-          );
-        },
+      body: Expanded(
+        child: StreamBuilder<QuerySnapshot>(
+          stream: FirebaseFirestore.instance
+              .collection('users')
+              .doc(AuthService().currentUser?.uid)
+              .collection('journals')
+              .orderBy('createdAt', descending: true)
+              .snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              final journals = snapshot.data!.docs;
+              return ListView.builder(
+                itemCount: journals.length,
+                itemBuilder: (context, index) {
+                  final journal = journals[index];
+                  return ListTile(
+                    title: Text(
+                      DateFormat(
+                        'yyyy/MM/dd',
+                      ).format(journal['createdAt'].toDate()),
+                    ),
+                    subtitle: Text(journal['className'] ?? '無題'),
+                    onTap: () {},
+                  );
+                },
+              );
+            } else if (snapshot.hasError) {
+              return Center(child: Text('エラーが発生しました'));
+            } else {
+              return Center(child: CircularProgressIndicator());
+            }
+          },
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {

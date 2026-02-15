@@ -126,7 +126,7 @@ class _journalAddPageState extends State<journalAddPage> {
                         .collection('users')
                         .doc(AuthService().currentUser?.uid)
                         .collection('journals')
-                        .doc('journal_${DateTime.now().millisecondsSinceEpoch}')
+                        .doc()
                         .set(doc)
                         .then((value) {
                           // 保存に成功した場合、home.dartに遷移する
