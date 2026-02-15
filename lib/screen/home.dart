@@ -29,7 +29,9 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         //widget は MyHomePage（StatefulWidget）
         //ユーザーのメールアドレスを表示
-        title: Text('${AuthService().currentUser?.email}のClarith'),
+        title: Text(
+          '${AuthService().currentUser?.email?.substring(0, 5)}のClarith',
+        ),
         actions: [
           IconButton(
             icon: Icon(Icons.logout),
@@ -85,7 +87,7 @@ class _HomePageState extends State<HomePage> {
             ),
           );
         },
-        child: Icon(Icons.add),
+        child: Icon(Icons.create),
       ),
     );
   }
