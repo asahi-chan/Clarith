@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:clarith/screen/write_journal.dart';
+import 'package:clarith/service/auth_service.dart ';
+
+//myhomepage自体を作る（）
+class HomePage extends StatefulWidget {
+  //気にしなくて良い
+  const HomePage({super.key, required this.title});
+  //finalは変更不可ということ(つまりtitleの文字列は変更不可である)
+  final String title;
+  //このウィジェットに対応するStateクラスを作る
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+//プログラムの中枢。この内容をmyhomepageに渡す。
+class _HomePageState extends State<HomePage> {
+  List<DocumentSnapshot> journalList = [];
+
+  // Firestoreからジャーナルのデータを取得する関数
+  Future<void> _loadJournals() async {
+    final snapshot = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(AuthService().currentUser?.uid)
+        .collection('journals')
+        .orderBy('createdAt', descending: true)
+        .get();
+
+    setState(() {
+      journalList = snapshot.docs;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadJournals();
+  }
+
+  //画面そのものを組み立てている設計図
+  @override
+  //画面を作るメソッド。setStateが呼ばれるたびに実行される。※build() は「描画するだけ関数」
+  //contextは「今、自分がこのツリーのどの位置か」を示すノード。つまりウィジェットの居場所を示すピン
+  Widget build(BuildContext context) {
+    //Scaffoldは画面の骨組み
+    return Scaffold(
+      //上のバー
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        //widget は MyHomePage（StatefulWidget）
+        //ユーザーのメールアドレスを表示
+        title: Text('${AuthService().currentUser?.email}のClarith'),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.logout),
+            onPressed: () async {
+              await AuthService().signOut();
+              // ログアウト後、ログイン画面に遷移
+              Navigator.of(context).pushReplacementNamed('/');
+            },
+          ),
+        ],
+      ),
+      //中央の内容
+      // ListViewを使いリスト一覧を表示
+      body: ListView.builder(
+        itemCount: journalList.length,
+        itemBuilder: (context, index) {
+          final journal = journalList[index];
+          return ListTile(
+            title: Text(
+              DateFormat('yyyy/MM/dd').format(journal['createdAt'].toDate()),
+            ),
+            subtitle: Text(journal['className'] ?? '無題'),
+            onTap: () {},
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () async {
+          // 入力画面に遷移
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => journalAddPage(title: 'ジャーナルを書く'),
+            ),
+          );
+        },
+        child: Icon(Icons.add),
+      ),
+    );
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "175279309497",
+    "project_id": "clarith",
+    "storage_bucket": "clarith.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:175279309497:android:23f738cca0ed6228585168",
+        "android_client_info": {
+          "package_name": "com.example.clarith"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4DbTbfovWvraqFyT_Kcl0ysICnqAGvms"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
