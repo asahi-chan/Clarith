@@ -39,7 +39,10 @@ class _DetailPageState extends State<DetailPage> {
             SizedBox(height: 8),
             Text('学んだこと: ${widget.learn}', style: TextStyle(fontSize: 18)),
             SizedBox(height: 8),
-            Text('難易度: ${widget.difficulty}', style: TextStyle(fontSize: 18)),
+            Text(
+              '苦労したこと: ${widget.difficulty}',
+              style: TextStyle(fontSize: 18),
+            ),
             SizedBox(height: 8),
             Text('気分: ${widget.mood}', style: TextStyle(fontSize: 18)),
           ],

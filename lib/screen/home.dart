@@ -46,6 +46,7 @@ class _HomePageState extends State<HomePage> {
       ),
       //中央の内容
       body: Expanded(
+        // Firestoreからジャーナルのデータをリアルタイムで取得
         child: StreamBuilder<QuerySnapshot>(
           stream: FirebaseFirestore.instance
               .collection('users')
