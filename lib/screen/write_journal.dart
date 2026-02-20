@@ -27,7 +27,7 @@ class _journalAddPageState extends State<journalAddPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(DateFormat('yyyy年M月d日').format(DateTime.now()) + 'のtodo'),
+        title: Text(DateFormat('yyyy年M月d日').format(DateTime.now())),
       ),
       body: Container(
         // 余白を付ける

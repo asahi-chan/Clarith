@@ -38,9 +38,27 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             icon: Icon(Icons.logout),
             onPressed: () async {
-              await AuthService().signOut();
-              // ログアウト後、ログイン画面に遷移
-              Navigator.of(context).pushReplacementNamed('/');
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: Text('ログアウト'),
+                  content: Text('本当にログアウトしますか？'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text('キャンセル'),
+                    ),
+                    TextButton(
+                      onPressed: () async {
+                        await AuthService().signOut();
+                        // ログアウト後、ログイン画面に遷移
+                        Navigator.of(context).pushReplacementNamed('/');
+                      },
+                      child: Text('ログアウト'),
+                    ),
+                  ],
+                ),
+              );
             },
           ),
         ],
@@ -86,11 +104,49 @@ class _HomePageState extends State<HomePage> {
                           ).format(journal['createdAt'].toDate()),
                         ),
                         subtitle: Text(journal['className'] ?? '無題'),
+                        trailing: IconButton(
+                          icon: Icon(Icons.delete),
+                          onPressed: () async {
+                            await showDialog(
+                              context: context,
+                              builder: (context) => AlertDialog(
+                                title: Text('ジャーナルを削除'),
+                                content: Text('本当にこのジャーナルを削除しますか？'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
+                                    child: Text('キャンセル'),
+                                  ),
+                                  TextButton(
+                                    onPressed: () async {
+                                      await FirebaseFirestore.instance
+                                          .collection('users')
+                                          .doc(AuthService().currentUser?.uid)
+                                          .collection('journals')
+                                          .doc(journal.id)
+                                          .delete();
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Text('削除'),
+                                  ),
+                                ],
+                              ),
+                            );
+                            await FirebaseFirestore.instance
+                                .collection('users')
+                                .doc(AuthService().currentUser?.uid)
+                                .collection('journals')
+                                .doc(journal.id)
+                                .delete();
+                          },
+                        ),
                         onTap: () {
                           // ジャーナルの詳細画面に遷移
                           Navigator.of(context).push(
                             MaterialPageRoute(
                               builder: (context) => DetailPage(
+                                documentId: journal.id,
                                 className: journal['className'] ?? '無題',
                                 reason: journal['reason'] ?? '',
                                 learn: journal['learn'] ?? '',

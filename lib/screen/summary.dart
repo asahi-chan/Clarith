@@ -17,6 +17,7 @@ class SummaryPage extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.all(16.0),
         child: FutureBuilder<String>(
+          //要約を生成する
           future: GeminiService().generateSummary(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {

@@ -1,7 +1,9 @@
 //各ジャーナルの詳細を表示する画面
 import 'package:flutter/material.dart';
+import 'package:clarith/screen/edit.dart';
 
 class DetailPage extends StatefulWidget {
+  final String documentId;
   final String className;
   final String reason;
   final String learn;
@@ -10,6 +12,7 @@ class DetailPage extends StatefulWidget {
 
   const DetailPage({
     super.key,
+    required this.documentId,
     required this.className,
     required this.reason,
     required this.learn,
@@ -46,6 +49,26 @@ class _DetailPageState extends State<DetailPage> {
             ),
             SizedBox(height: 8),
             Text('気分: ${widget.mood}', style: TextStyle(fontSize: 18)),
+            SizedOverflowBox(size: Size(0, 16), child: SizedBox()),
+            //ジャーナルの編集画面に遷移するボタン
+            ElevatedButton(
+              onPressed: () {
+                // 編集画面に遷移
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EditPage(
+                      documentId: widget.documentId,
+                      className: widget.className,
+                      reason: widget.reason,
+                      learn: widget.learn,
+                      difficulty: widget.difficulty,
+                      mood: widget.mood,
+                    ),
+                  ),
+                );
+              },
+              child: Text('ジャーナルを編集'),
+            ),
           ],
         ),
       ),
