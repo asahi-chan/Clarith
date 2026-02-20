@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:clarith/screen/write_journal.dart';
 import 'package:clarith/service/auth_service.dart';
-import 'package:clarith/service/ai_service.dart';
+import 'package:clarith/screen/summary.dart';
 import 'package:clarith/screen/detail.dart';
 
 //myhomepage自体を作る（）
@@ -48,17 +48,20 @@ class _HomePageState extends State<HomePage> {
       //中央の内容
       body: Column(
         children: [
-          FutureBuilder<String>(
-            future: GeminiService().generateSummary(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return CircularProgressIndicator();
-              } else if (snapshot.hasError) {
-                return Text('エラーが発生しました');
-              } else {
-                return Text(snapshot.data ?? '要約がありません');
-              }
-            },
+          //ボタン
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: ElevatedButton(
+              onPressed: () {
+                // AI要約画面に遷移
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SummaryPage(summary: ''),
+                  ),
+                );
+              },
+              child: Text('要約する！'),
+            ),
           ),
           Expanded(
             // Firestoreからジャーナルのデータをリアルタイムで取得

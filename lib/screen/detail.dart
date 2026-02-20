@@ -1,3 +1,4 @@
+//各ジャーナルの詳細を表示する画面
 import 'package:flutter/material.dart';
 
 class DetailPage extends StatefulWidget {

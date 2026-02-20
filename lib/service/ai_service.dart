@@ -1,3 +1,4 @@
+//ジャーナルを実際に要約するサービス
 import 'package:clarith/service/auth_service.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -33,7 +34,7 @@ class GeminiService {
 
       final prompt =
           '''
-        以下の学習記録を、ユーザーの成長が分かるようにポジティブに200字程度の文章で要約してください！
+        以下の学習記録を、ユーザーの成長が分かるようにポジティブに300字程度の文章で要約してください！
         学生自身の言葉を大切にし、考え方の変化や文脈が伝わるように言語化してください！
 
         ---
