@@ -97,12 +97,19 @@ class _HomePageState extends State<HomePage> {
                     itemCount: journals.length,
                     itemBuilder: (context, index) {
                       final journal = journals[index];
+                      final raw = journal['createdAt'];
+
+                      DateTime createdAt;
+
+                      if (raw is Timestamp) {
+                        createdAt = raw.toDate();
+                      } else if (raw is DateTime) {
+                        createdAt = raw;
+                      } else {
+                        createdAt = DateTime.now(); // フォールバック
+                      }
                       return ListTile(
-                        title: Text(
-                          DateFormat(
-                            'yyyy/MM/dd',
-                          ).format(journal['createdAt'].toDate()),
-                        ),
+                        title: Text(DateFormat('yyyy/MM/dd').format(createdAt)),
                         subtitle: Text(journal['className'] ?? '無題'),
                         trailing: IconButton(
                           icon: Icon(Icons.delete),
@@ -133,12 +140,6 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             );
-                            await FirebaseFirestore.instance
-                                .collection('users')
-                                .doc(AuthService().currentUser?.uid)
-                                .collection('journals')
-                                .doc(journal.id)
-                                .delete();
                           },
                         ),
                         onTap: () {

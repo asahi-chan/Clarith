@@ -120,7 +120,8 @@ class _journalAddPageState extends State<journalAddPage> {
                       'learn': _learn,
                       'difficulty': _difficulty,
                       'mood': _mood,
-                      'createdAt': Timestamp.now(),
+                      'createdAt': FieldValue.serverTimestamp(),
+                      'updatedAt': FieldValue.serverTimestamp(),
                     };
                     FirebaseFirestore.instance
                         .collection('users')

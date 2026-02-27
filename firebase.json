@@ -1,1 +1,42 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"clarith","appId":"1:175279309497:android:23f738cca0ed6228585168","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"clarith","configurations":{"android":"1:175279309497:android:23f738cca0ed6228585168","ios":"1:175279309497:ios:d9a4358975b60502585168","macos":"1:175279309497:ios:d9a4358975b60502585168","web":"1:175279309497:web:57d8f1fefe2bd79d585168","windows":"1:175279309497:web:9b4eb1409d0e8464585168"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "clarith",
+          "appId": "1:175279309497:android:23f738cca0ed6228585168",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "clarith",
+          "configurations": {
+            "android": "1:175279309497:android:23f738cca0ed6228585168",
+            "ios": "1:175279309497:ios:d9a4358975b60502585168",
+            "macos": "1:175279309497:ios:d9a4358975b60502585168",
+            "web": "1:175279309497:web:57d8f1fefe2bd79d585168",
+            "windows": "1:175279309497:web:9b4eb1409d0e8464585168"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ]
+}

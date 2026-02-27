@@ -94,7 +94,7 @@ class _EditPageState extends State<EditPage> {
                   'difficulty': difficultyController.text,
                   'mood': moodController.text,
                   //日にちは変えない
-                  'createdAt': DateTime.now(),
+                  'updatedAt': FieldValue.serverTimestamp(),
                 };
                 // 編集内容をFirestoreに保存する
                 FirebaseFirestore.instance
