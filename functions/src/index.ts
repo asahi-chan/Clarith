@@ -45,7 +45,7 @@ export const generateSummary = onCall(
 
       // 4. Geminiの準備
       const genAI = new GoogleGenerativeAI(apiKey);
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
       const prompt = `
         以下の学習記録を、ユーザーの成長が分かるようにポジティブに300字程度の文章で要約してください！
