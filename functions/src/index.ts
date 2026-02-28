@@ -48,7 +48,7 @@ export const generateSummary = onCall(
       const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
       const prompt = `
-        以下の学習記録を、ユーザーの成長が分かるようにポジティブに300字程度の文章で要約してください！
+        以下の学習記録を、ユーザーの成長が分かるように一人称視点でポジティブに300字程度の文章で要約してください！
         学生自身の言葉を重視し、考え方の変化や全体の流れが伝わるように言語化してください！
         (記録内に口語的な表現があれば、適切な言葉に変換して要約してください)
 

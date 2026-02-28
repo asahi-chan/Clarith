@@ -1,3 +1,4 @@
+import 'package:clarith/screen/terms.dart';
 import 'package:flutter/material.dart';
 import 'package:clarith/service/auth_service.dart';
 import 'package:clarith/screen/home.dart';
@@ -80,6 +81,20 @@ class _SignupPageState extends State<SignupPage> {
                   }
                 },
                 child: Text("登録する"),
+              ),
+              const SizedBox(height: 8),
+              //利用規約
+              TextButton(
+                onPressed: () {
+                  //利用規約画面に遷移
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => TermsPage(title: '利用規約'),
+                    ),
+                  );
+                },
+                child: Text("利用規約", style: TextStyle(color: Colors.brown)),
               ),
               const SizedBox(height: 8),
               Text(infoText),

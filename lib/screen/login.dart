@@ -1,4 +1,5 @@
 import 'package:clarith/screen/home.dart';
+import 'package:clarith/screen/terms.dart';
 import 'package:clarith/service/auth_service.dart';
 import 'package:clarith/screen/signup.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -96,9 +97,22 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   );
                 },
-                child: Text("会員登録"),
+                child: Text("アカウントを作成"),
               ),
               const SizedBox(height: 8),
+              //利用規約
+              TextButton(
+                onPressed: () {
+                  //利用規約画面に遷移
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => TermsPage(title: '利用規約'),
+                    ),
+                  );
+                },
+                child: Text("利用規約", style: TextStyle(color: Colors.brown)),
+              ),
               Text(infoText),
             ],
           ),
