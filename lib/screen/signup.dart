@@ -24,6 +24,7 @@ class _SignupPageState extends State<SignupPage> {
 
   final authService = AuthService();
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(

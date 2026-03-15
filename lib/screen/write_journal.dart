@@ -6,7 +6,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class journalAddPage extends StatefulWidget {
   //気にしなくて良い
-  const journalAddPage({required this.title});
+  const journalAddPage({super.key, required this.title});
   //finalは変更不可ということ(つまりtitleの文字列は変更不可である)
   final String title;
   //このウィジェットに対応するStateクラスを作る
@@ -101,7 +101,7 @@ class _journalAddPageState extends State<journalAddPage> {
             ),
             const SizedBox(height: 8),
             //リスト追加ボタン
-            Container(
+            SizedBox(
               // 横幅いっぱいに広げる
               width: double.infinity,
               // リスト追加ボタン
@@ -141,7 +141,7 @@ class _journalAddPageState extends State<journalAddPage> {
               ),
             ),
             const SizedBox(height: 8),
-            Container(
+            SizedBox(
               // 横幅いっぱいに広げる
               width: double.infinity,
               // キャンセルボタン
